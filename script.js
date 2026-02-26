@@ -1,5 +1,6 @@
 'use strict';
 
+// Main UI elements
 const rollDiceBtn = document.querySelector('.btn--roll');
 const dicePhoto = document.querySelector('.dice');
 const holdBtn = document.querySelector('.btn--hold');
@@ -7,8 +8,10 @@ const newGameBtn = document.querySelector('.btn--new');
 const player0 = document.querySelector('.player--0');
 const player1 = document.querySelector('.player--1');
 
+// Game state
 let scores, currentScore, activePlayer, playing;
 
+// Reset game state and UI
 const init = function () {
   scores = [0, 0];
   currentScore = 0;
@@ -31,6 +34,7 @@ const init = function () {
 
 init();
 
+// Roll dice: add score unless it is 1, then switch player
 rollDiceBtn.addEventListener('click', function () {
   if (!playing) return;
   const dice = Math.trunc(Math.random() * 6) + 1;
@@ -45,6 +49,7 @@ rollDiceBtn.addEventListener('click', function () {
   }
 });
 
+// Reset round score and toggle active player
 const switchPlayer = function () {
   document.getElementById(`current--${activePlayer}`).textContent = 0;
 
@@ -56,10 +61,12 @@ const switchPlayer = function () {
   player1.classList.toggle('player--active');
 };
 
+// Update dice image to match rolled value
 const changeDicePhoto = function (dice) {
   dicePhoto.src = `dice-${dice}.png`;
 };
 
+// Save current score and check for winner
 holdBtn.addEventListener('click', function () {
   if (!playing) return;
   scores[activePlayer] += currentScore;
@@ -84,4 +91,5 @@ holdBtn.addEventListener('click', function () {
   }
 });
 
+// Start a new game
 newGameBtn.addEventListener('click', init);
